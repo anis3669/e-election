@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --animate-rise: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    --animate-pop: pop 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+}
+
+:root {
+    color-scheme: light;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --ring-soft: rgb(15 23 42 / 0.06);
+}
+
+/* Dark mode = remap the palette, so every existing slate/indigo/emerald utility adapts for free. */
+.dark {
+    color-scheme: dark;
+    --surface: #0f1729;
+    --surface-2: #0b1222;
+    --ring-soft: rgb(255 255 255 / 0.08);
+    --color-slate-50: #080d1a;
+    --color-slate-100: #111a2e;
+    --color-slate-200: #1f2a40;
+    --color-slate-300: #2f3d57;
+    --color-slate-400: #66758f;
+    --color-slate-500: #8c9ab1;
+    --color-slate-600: #a9b5c8;
+    --color-slate-700: #c6cfdd;
+    --color-slate-800: #e2e8f0;
+    --color-slate-900: #f1f5f9;
+    --color-slate-950: #f8fafc;
+    --color-indigo-50: #1a1745;
+    --color-indigo-100: #27226a;
+    --color-indigo-200: #3b34a0;
+    --color-indigo-600: #6366f1;
+    --color-indigo-700: #a5b4fc;
+    --color-indigo-900: #e0e7ff;
+    --color-emerald-50: #06251c;
+    --color-emerald-100: #064436;
+    --color-emerald-200: #0b6b52;
+    --color-emerald-700: #6ee7b7;
+    --color-emerald-800: #a7f3d0;
+    --color-emerald-900: #d1fae5;
+    --color-rose-50: #2b0c16;
+    --color-rose-200: #7f1d2d;
+    --color-rose-700: #fda4af;
+    --color-rose-800: #fecdd3;
+    --color-amber-100: #3d2305;
+    --color-amber-700: #fcd34d;
+}
+
+body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+}
+
+@layer components {
+    .card {
+        @apply rounded-2xl border border-slate-200 p-6 shadow-sm;
+        background: var(--surface);
+        box-shadow: 0 1px 2px var(--ring-soft), 0 8px 24px -12px var(--ring-soft);
+    }
+    .input {
+        @apply mt-1 block w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 transition placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15 disabled:opacity-60;
+        background: var(--surface);
+    }
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-b from-indigo-500 to-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-600/30 transition hover:from-indigo-500 hover:to-indigo-500 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+    }
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-100 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+        background: var(--surface);
+    }
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-500 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+    }
+    .chip {
+        @apply inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1 text-xs font-medium text-slate-600;
+        background: var(--surface);
+    }
+}
