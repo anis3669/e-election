@@ -61,7 +61,7 @@ const label = (a) => a.replace('.', ' · ');
     </div>
 
     <div class="mt-6 inline-flex rounded-xl border border-slate-200 p-1" style="background: var(--surface)">
-        <button v-for="[key, text] in tabs" :key="key" :class="['rounded-lg px-4 py-1.5 text-sm font-medium transition', tab === key ? 'bg-indigo-600 text-white shadow' : 'text-slate-600 hover:text-slate-900']" @click="tab = key">{{ text }}</button>
+        <button v-for="[key, text] in tabs" :key="key" :class="['rounded-lg px-4 py-1.5 text-sm font-medium transition', tab === key ? 'bg-indigo-600 text-white shadow' : 'text-slate-600 hover:text-slate-900']" :aria-pressed="tab === key" @click="tab = key">{{ text }}</button>
     </div>
 
     <!-- Overview -->

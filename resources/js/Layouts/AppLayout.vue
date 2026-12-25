@@ -83,8 +83,8 @@ const active = (href) => url.value === href || url.value.startsWith(href + '/') 
 
         <main class="mx-auto max-w-6xl px-4 pb-16 pt-6"><slot /></main>
 
-        <footer class="border-t border-slate-200 py-8 text-center text-xs text-slate-500">
-            E-Election · secret ballot · one person, one vote · verifiable count
+        <footer class="border-t border-slate-200 px-4 py-8 text-center text-xs text-slate-500">
+            E-Election demonstration · not independently audited for binding elections
         </footer>
     </div>
 </template>

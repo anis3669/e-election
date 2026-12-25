@@ -24,11 +24,11 @@ const progress = (e) => {
     <Head title="Elections" />
     <div class="flex flex-wrap items-end justify-between gap-4">
         <div><h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Elections</h1><p class="mt-1 text-slate-500">Find an election and make your voice count.</p></div>
-        <div class="relative w-full sm:w-72"><Search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input v-model="q" class="input mt-0 pl-9" placeholder="Search elections…" /></div>
+        <div class="relative w-full sm:w-72"><Search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" /><input v-model="q" class="input mt-0 pl-9" placeholder="Search elections…" aria-label="Search elections by title" /></div>
     </div>
 
     <div class="mt-6 inline-flex rounded-xl border border-slate-200 p-1" style="background: var(--surface)">
-        <button v-for="t in tabs" :key="t" :class="['rounded-lg px-4 py-1.5 text-sm font-medium capitalize transition', tab === t ? 'bg-indigo-600 text-white shadow' : 'text-slate-600 hover:text-slate-900']" @click="tab = t">
+        <button v-for="t in tabs" :key="t" :class="['rounded-lg px-4 py-1.5 text-sm font-medium capitalize transition', tab === t ? 'bg-indigo-600 text-white shadow' : 'text-slate-600 hover:text-slate-900']" :aria-pressed="tab === t" @click="tab = t">
             {{ t }} <span :class="['ml-1 text-xs', tab === t ? 'text-indigo-100' : 'text-slate-400']">{{ counts[t] }}</span>
         </button>
     </div>

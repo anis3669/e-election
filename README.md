@@ -1,59 +1,69 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# E-Election
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+[![CI](https://github.com/anis3669/e-election/actions/workflows/ci.yml/badge.svg)](https://github.com/anis3669/e-election/actions/workflows/ci.yml)
 
-## About Laravel
+E-Election is a full-stack demonstration of an online election workflow. Voters can browse scheduled elections, cast one ballot, and check a receipt. Administrators can create elections, manage candidates, and review results.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+> **Important:** This is a learning and portfolio project, not an independently audited voting system. Do not use it for legally binding elections or sensitive real-world voting.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Voter registration, optional email verification, election search, and live status
+- One vote per user per election, enforced by the database
+- Receipt-code checks that confirm a ballot record without exposing the candidate
+- Results hidden from voters until polls close; administrators can see live tallies
+- Election and candidate management, audit trail, and closed-election CSV export
+- Responsive interface with light and dark themes
 
-## Learning Laravel
+## Technology
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+| Area | Stack and purpose |
+|---|---|
+| Backend | PHP 8.2+ and Laravel 12. Controllers handle HTTP requests; `VotingService` validates and records votes in a transaction; `ResultsService` calculates results. |
+| Frontend | Vue 3 with Inertia.js 2, Tailwind CSS 4, Vite, Lucide icons, and Inter. |
+| Database | Laravel Eloquent and migrations; SQLite, MySQL/MariaDB, and PostgreSQL are supported. The Docker image includes drivers for SQLite, MySQL, and PostgreSQL. |
+| Quality and deployment | Pest tests, Pint, GitHub Actions, and an optional Docker/Render deployment. |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Database model
 
-## Laravel Sponsors
+- `users`: voter and administrator accounts.
+- `elections`: poll schedule and publication state; status is derived from the current time.
+- `candidates`: candidates belonging to an election.
+- `voter_participations`: records who voted. A unique `(user_id, election_id)` index prevents repeat voting.
+- `ballots`: election, candidate, receipt code, and calendar date; contains no `user_id`.
+- `audit_logs`: administrative actions and vote events, without the selected candidate.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Participation and ballot records are written in one database transaction. The records are separated to reduce direct identity linkage, but the design is **not cryptographic anonymity or end-to-end verifiable voting**: shared election/date information and privileged database access remain relevant privacy risks. A receipt confirms that a matching ballot record exists; it does not independently prove tally correctness.
 
-### Premium Partners
+## Run locally (PowerShell)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Requirements: PHP 8.2+, Composer, Node.js 22+, npm, and a supported SQL database.
 
-## Contributing
+```powershell
+composer install
+npm.cmd ci
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+php artisan key:generate
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+The example environment uses MySQL and the database name `e_voting`. Create that database or configure `DB_*` in `.env` for another database, then run:
 
-## Code of Conduct
+```powershell
+php artisan migrate --seed
+npm.cmd run build
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+For frontend hot reload, run `npm.cmd run dev` in another terminal. Seeding creates `admin@demo.test` and `voter@demo.test`, both with the password `password`. These are demo accounts; use them only in a disposable local environment, never in production.
 
-## Security Vulnerabilities
+## Checks
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```powershell
+php artisan test
+.\vendor\bin\pint --test
+npm.cmd run build
+```
 
-## License
+## Deployment
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the included Docker/Render setup. `DEMO_MODE=true` rebuilds a disposable database on container startup and displays demo login details; never enable it for a persistent production election service.

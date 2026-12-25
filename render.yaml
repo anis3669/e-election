@@ -1,0 +1,37 @@
+# Render Blueprint: free Docker web service with a throwaway SQLite database.
+# Free services sleep after ~15 idle minutes and wake in about a minute; demo data re-seeds on each start.
+services:
+  - type: web
+    name: e-election
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: E-Election
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY          # generate locally: php artisan key:generate --show
+        sync: false
+      - key: APP_URL          # e.g. https://e-election.onrender.com
+        sync: false
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: DB_DATABASE
+        value: /tmp/database.sqlite
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: MAIL_MAILER
+        value: log
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: DEMO_MODE
+        value: "true"
+      - key: ELECTION_REQUIRE_VERIFIED_EMAIL
+        value: "false"

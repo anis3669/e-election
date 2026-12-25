@@ -11,6 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Behind a TLS-terminating proxy (Render, etc.) trust forwarded headers so URLs are https.
+        $middleware->trustProxies(at: '*');
         $middleware->web(append: [\App\Http\Middleware\HandleInertiaRequests::class]);
         $middleware->alias(['admin' => \App\Http\Middleware\EnsureUserIsAdmin::class]);
     })

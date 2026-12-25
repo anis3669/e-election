@@ -9,33 +9,33 @@ const user = computed(() => usePage().props.auth.user);
 
 const steps = [
     ['Create an account', 'Register and verify your email. Each verified account gets exactly one ballot per election.'],
-    ['Cast your ballot', 'Pick a candidate and confirm. Your choice is stored with no link back to you.'],
+    ['Cast your ballot', 'Pick a candidate and confirm. The ballot stores no voter ID; participation is recorded separately.'],
     ['Verify & see results', 'Keep your receipt code to prove it was counted. Results unlock only when polls close.'],
 ];
 const features = [
-    [EyeOff, 'Anonymous by design', 'Who voted and what they voted for live in separate tables with no shared key and no precise timestamp.'],
+    [EyeOff, 'Separated voting records', 'Ballots contain no voter ID; participation is recorded separately. This reduces direct identity links but is not cryptographic anonymity.'],
     [Fingerprint, 'One person, one vote', 'A composite unique index in the database makes double voting impossible, even under concurrent requests.'],
-    [ReceiptText, 'Receipt-free verification', 'Voters can confirm their ballot was counted, but a receipt never reveals the choice — so it cannot be sold.'],
+    [ReceiptText, 'Private receipt checks', 'Receipt codes confirm a ballot record exists without revealing the selected candidate.'],
     [CalendarClock, 'Scheduled & locked', 'Polls open and close on the clock. Schedules and candidate lists lock the moment voting begins.'],
     [BarChart3, 'Sealed until close', 'Live tallies can sway voters, so results stay hidden until polls close. Ties are reported honestly.'],
     [ScrollText, 'Audit trail', 'Every admin action is logged. Vote events record that a vote happened, never for whom.'],
 ];
-const stack = ['Laravel 12', 'Vue 3', 'Inertia.js', 'Tailwind CSS 4', 'MySQL', 'Pest', 'GitHub Actions', 'Vite'];
+const stack = ['Laravel 12', 'PHP 8.2+', 'Vue 3', 'Inertia.js 2', 'Tailwind CSS 4', 'SQLite · MySQL · PostgreSQL', 'Pest', 'Vite'];
 </script>
 
 <template>
-    <Head title="Secure online voting" />
+    <Head title="Online election demonstration" />
 
     <!-- Hero -->
     <section class="grid items-center gap-12 py-12 lg:grid-cols-2 lg:py-20">
         <div class="animate-rise">
-            <span class="chip"><Sparkles class="h-3.5 w-3.5 text-indigo-500" /> Open-source portfolio project</span>
+            <span class="chip"><Sparkles class="h-3.5 w-3.5 text-indigo-500" /> Online voting · demonstration project</span>
             <h1 class="mt-5 text-5xl font-extrabold leading-[1.05] tracking-tight text-slate-900 sm:text-6xl">
-                Elections you can
-                <span class="bg-linear-to-r from-indigo-600 via-violet-600 to-fuchsia-600 bg-clip-text text-transparent">actually trust</span>
+                A clearer way to
+                <span class="bg-linear-to-r from-indigo-600 via-violet-600 to-fuchsia-600 bg-clip-text text-transparent">run elections</span>
             </h1>
             <p class="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">
-                A full-stack e-voting platform with anonymous ballots, database-enforced one-person-one-vote, verifiable receipts, scheduled polls and a complete admin console.
+                Set up scheduled polls, cast a ballot, and check that it was recorded. Explore a full-stack demonstration of the workflows behind online elections.
             </p>
             <div class="mt-8 flex flex-wrap gap-3">
                 <Link :href="user ? '/elections' : '/register'" class="btn px-6 py-3 text-base">{{ user ? 'View elections' : 'Get started' }} <ArrowRight class="h-4 w-4" /></Link>
@@ -61,7 +61,7 @@ const stack = ['Laravel 12', 'Vue 3', 'Inertia.js', 'Tailwind CSS 4', 'MySQL', '
                     </div>
                     <div class="flex items-center gap-3 rounded-xl border border-dashed border-emerald-400/60 bg-emerald-50 p-3">
                         <ShieldCheck class="h-5 w-5 text-emerald-600" />
-                        <div class="text-xs text-emerald-800"><p class="font-semibold">Ballot recorded anonymously</p><p class="font-mono tracking-widest">RECEIPT · 7KQ2M9XPD4LA</p></div>
+                        <div class="text-xs text-emerald-800"><p class="font-semibold">Ballot stored without voter ID</p><p class="font-mono tracking-widest">RECEIPT · 7KQ2M9XPD4LA</p></div>
                     </div>
                 </div>
             </div>
@@ -83,7 +83,7 @@ const stack = ['Laravel 12', 'Vue 3', 'Inertia.js', 'Tailwind CSS 4', 'MySQL', '
     <!-- Features -->
     <section class="py-10">
         <h2 class="text-center text-3xl font-extrabold tracking-tight text-slate-900">Security is the feature</h2>
-        <p class="mx-auto mt-3 max-w-2xl text-center text-slate-600">Every rule below is enforced on the server and covered by automated tests, not left to the interface.</p>
+        <p class="mx-auto mt-3 max-w-2xl text-center text-slate-600">Core voting rules are enforced by the backend and database, not only by the interface.</p>
         <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <div v-for="[Icon, title, text] in features" :key="title" class="card group transition hover:-translate-y-1 hover:border-indigo-300">
                 <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-indigo-50 text-indigo-600 transition group-hover:bg-indigo-600 group-hover:text-white"><component :is="Icon" class="h-5 w-5" /></span>
@@ -98,7 +98,7 @@ const stack = ['Laravel 12', 'Vue 3', 'Inertia.js', 'Tailwind CSS 4', 'MySQL', '
         <div class="card flex flex-col gap-5 border-indigo-200 bg-indigo-50 md:flex-row md:items-center md:justify-between">
             <div>
                 <h3 class="flex items-center gap-2 font-semibold text-indigo-900"><Lock class="h-4 w-4" /> Try the live demo</h3>
-                <p class="mt-1 text-sm text-indigo-800">Password for both accounts: <code class="rounded bg-indigo-100 px-1.5 py-0.5 font-semibold">password</code> · data resets daily</p>
+                <p class="mt-1 text-sm text-indigo-800">Demo password for both accounts: <code class="rounded bg-indigo-100 px-1.5 py-0.5 font-semibold">password</code>. Demo only; never reuse in production.</p>
             </div>
             <div class="grid gap-3 text-sm sm:grid-cols-2">
                 <div class="rounded-xl border border-indigo-200 px-4 py-3" style="background: var(--surface)"><p class="font-semibold text-slate-900">Voter</p><p class="font-mono text-xs text-slate-600">voter@demo.test</p></div>

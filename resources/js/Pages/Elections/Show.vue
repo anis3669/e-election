@@ -85,23 +85,22 @@ const copy = async () => {
 
         <div class="grid gap-4 md:grid-cols-2">
             <div v-for="c in candidates" :key="c.id"
-                :class="['card relative p-5 transition', canVote ? 'cursor-pointer hover:border-indigo-300' : '', selected === c.id ? 'border-indigo-500 ring-4 ring-indigo-500/15' : '']"
-                @click="canVote && (selected = c.id)">
-                <span v-if="selected === c.id" class="absolute right-4 top-4 grid h-7 w-7 animate-pop place-items-center rounded-full bg-indigo-600 text-white"><Check class="h-4 w-4" /></span>
-                <div class="flex items-start gap-4">
+                :class="['card overflow-hidden p-0 transition', canVote ? 'hover:border-indigo-300' : '', selected === c.id ? 'border-indigo-500 ring-4 ring-indigo-500/15' : '']">
+                <button type="button" class="relative flex w-full items-start gap-4 p-5 text-left disabled:cursor-default" :disabled="!canVote" :aria-pressed="selected === c.id" @click="selected = c.id">
+                    <span v-if="selected === c.id" class="absolute right-4 top-4 grid h-7 w-7 animate-pop place-items-center rounded-full bg-indigo-600 text-white"><Check class="h-4 w-4" /></span>
                     <Avatar :name="c.name" size="h-14 w-14 text-lg" />
-                    <div class="min-w-0 flex-1 pr-8">
-                        <p class="text-lg font-bold text-slate-900">{{ c.name }}</p>
+                    <span class="min-w-0 flex-1 pr-8">
+                        <span class="block text-lg font-bold text-slate-900">{{ c.name }}</span>
                         <span v-if="c.party" class="mt-0.5 inline-block rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">{{ c.party }}</span>
-                        <p class="mt-2 text-sm text-slate-600">{{ c.description }}</p>
-                    </div>
-                </div>
-                <template v-if="c.manifesto">
-                    <button class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600" @click.stop="expanded = expanded === c.id ? null : c.id">
+                        <span class="mt-2 block text-sm text-slate-600">{{ c.description }}</span>
+                    </span>
+                </button>
+                <div v-if="c.manifesto" class="px-5 pb-5">
+                    <button type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600" :aria-expanded="expanded === c.id" @click="expanded = expanded === c.id ? null : c.id">
                         Manifesto <ChevronDown :class="['h-4 w-4 transition', expanded === c.id ? 'rotate-180' : '']" />
                     </button>
                     <p v-if="expanded === c.id" class="mt-2 animate-rise rounded-xl bg-slate-100 p-3 text-sm leading-relaxed text-slate-600">{{ c.manifesto }}</p>
-                </template>
+                </div>
             </div>
         </div>
     </section>

@@ -6,8 +6,8 @@ import Toasts from '../Components/Toasts.vue';
 
 const flash = usePage().props.flash;
 const points = [
-    [EyeOff, 'Secret ballot', 'Your choice is never linked to your identity.'],
-    [ReceiptText, 'Verifiable receipt', 'Prove your vote was counted without revealing it.'],
+    [EyeOff, 'Separated voting records', 'Ballot records do not contain a voter ID.'],
+    [ReceiptText, 'Private receipt checks', 'Check for a ballot record without revealing the selected candidate.'],
     [ShieldCheck, 'One person, one vote', 'Enforced by the database, not just the UI.'],
 ];
 </script>
@@ -30,7 +30,7 @@ const points = [
                     </li>
                 </ul>
             </div>
-            <p class="relative text-xs text-indigo-100">Portfolio project · Laravel 12 · Vue 3 · Inertia</p>
+            <p class="relative text-xs text-indigo-100">Demonstration project · Laravel 12 · Vue 3 · Inertia</p>
         </aside>
 
         <section class="relative flex items-center justify-center px-4 py-10">
