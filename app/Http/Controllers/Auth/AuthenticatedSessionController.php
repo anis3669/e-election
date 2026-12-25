@@ -17,7 +17,7 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): Response
     {
-        return Inertia::render('Auth/Login');  
+        return Inertia::render('Auth/Login');
     }
 
     /**
@@ -28,6 +28,7 @@ class AuthenticatedSessionController extends Controller
         $request->authenticate();
 
         $request->session()->regenerate();
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 
