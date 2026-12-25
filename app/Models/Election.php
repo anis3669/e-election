@@ -12,7 +12,9 @@ class Election extends Model
     use HasFactory;
 
     public const UPCOMING = 'upcoming';
+
     public const OPEN = 'open';
+
     public const CLOSED = 'closed';
 
     protected $fillable = ['title', 'slug', 'description', 'starts_at', 'ends_at', 'is_published'];
